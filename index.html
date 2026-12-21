@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منجز AI — مساعدك الذكي</title>
+<meta name="claude:search" content="موقع عربي فيه مساعد ذكاء اصطناعي يجاوب ويبني برامج وخطط لأي فئة: رياضة، فيديو، مواقع، تصميم، كتابة وتسويق. فيه قسم نصايح، وأداة تبحث عن إعلانات شغل منشورة وتكتب عرضاً مخصصاً، وخطط اشتراك. تصميم أخضر غامق مع لون مرجاني، يشبه منصات مثل ChatGPT مع سوق فريلانس.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#0c1a17);--ink:light-dark(#10201c,#e9f2ee);--mut:light-dark(#4d615b,#9fb5ad);--card:light-dark(#f3f8f1,#13251f);--line:light-dark(#d6e3dc,#244038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;font-size:16px}
+.btn{background:var(--coral);color:#fff;border:0;border-radius:12px;min-height:44px;padding:0 20px;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.chip:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+section{padding:72px 0}.lead{color:var(--mut);max-width:62ch;margin:0 0 28px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font:700 24px "Readex Pro",sans-serif;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center;color:var(--g);font-style:normal;font-size:18px}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+nav a{text-decoration:none;padding:8px 12px;border-radius:8px;white-space:nowrap;opacity:.9}
+nav a:hover{background:#ffffff1a}
+#credits{font-size:14px;background:#ffffff1a;padding:6px 12px;border-radius:99px;white-space:nowrap}
+@media(max-width:760px){nav{order:3;flex-basis:100%;padding-bottom:8px}}
+</style>
+<header><div class="wrap">
+<a class="logo" href="#top"><i>م</i>منجز <small style="font-size:14px;opacity:.7">AI</small></a>
+<nav><a href="#assistant">المساعد</a><a href="#cats">الفئات</a><a href="#tips">نصايح</a><a href="#jobs">ابحث عن شغل</a><a href="#services">خدماتي</a><a href="#plans">الاشتراك</a></nav>
+<span id="credits">5 أسئلة مجانية</span>
+</div></header>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:48px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08}
+.hero p{color:var(--lime);font-size:18px;max-width:46ch}
+.stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font:700 28px "Readex Pro";color:#fff}.stats span{font-size:14px;color:var(--lime)}
+.chat{background:var(--bg);color:var(--ink);border-radius:20px;box-shadow:0 30px 60px #00000040;display:flex;flex-direction:column;height:min(560px,78vh);overflow:hidden}
+.chips{display:flex;gap:8px;padding:14px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+#log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:88%;padding:12px 16px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-start;background:var(--g);color:#fff;border-end-start-radius:4px}
+.m.a{align-self:flex-end;background:var(--card);border-end-end-radius:4px}
+.m.a b{color:var(--coral)}
+.sugs{display:flex;flex-wrap:wrap;gap:8px}
+.sugs button{background:none;border:1px dashed var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:start}
+form.ask{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+form.ask textarea{flex:1;resize:none;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;height:48px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hero" id="top"><div class="wrap">
+<div>
+<h1>اسأل، واطلب، وخلّي الذكاء الاصطناعي يجهّزلك الشغل</h1>
+<p>برنامج رياضة، خطة موقع، سكربت فيديو، فكرة منتج أو فصل من كتاب. اختار الفئة واكتب شو بدك، ومنجز بيجهزلك النتيجة خطوة بخطوة.</p>
+<div class="stats"><div><b>6</b><span>فئات متخصصة</span></div><div><b>عربي</b><span>بلهجتك</span></div><div><b>5</b><span>أسئلة مجانية</span></div></div>
+</div>
+<div class="chat" id="assistant">
+<div class="chips" id="chips"></div>
+<div id="log"><div class="m a">أهلاً! أنا منجز. اختار فئة من فوق واطلب أي إشي، أو جرب واحد من هدول:</div><div class="sugs" id="sugs"></div></div>
+<form class="ask" id="ask"><textarea id="q" placeholder="مثلاً: اعملي برنامج جيم 4 أيام بالأسبوع لمبتدئ" aria-label="سؤالك"></textarea><button class="btn" id="send">إرسال</button></form>
+</div>
+</div></div>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cat{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line);cursor:pointer;text-align:start;color:var(--ink)}
+.cat:hover{border-color:var(--g)}
+.cat svg{width:40px;height:40px;margin-bottom:12px}
+.cat p{margin:0;color:var(--mut);font-size:15px}
+</style>
+<section id="cats"><div class="wrap">
+<h2>كل فئة إلها خبير</h2>
+<p class="lead">كبس على فئة والمساعد بيتحول لخبير فيها: بيسألك الأسئلة الصح وبيطلعلك نتيجة جاهزة للاستعمال.</p>
+<div class="cats" id="catGrid"></div>
+</div></section>
+
+<style>
+#tips{background:var(--lime);color:#10201c}
+#tips .lead{color:#3c5149}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:22px}
+.tabs .chip{background:#fff;color:#10201c;border-color:#c9dcb0}
+.tabs .chip[aria-pressed=true]{background:var(--g);color:#fff}
+.tipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tip{background:#fff;border-radius:16px;padding:22px}
+.tip p{margin:0;color:#3c5149}
+.tip button{margin-top:12px;background:none;border:0;color:var(--g);font-weight:700;cursor:pointer;padding:6px 0;min-height:44px}
+</style>
+<section id="tips"><div class="wrap">
+<h2>نصايح بتفرق معك</h2>
+<p class="lead">نصايح عملية قصيرة لكل فئة. بدك تتعمق؟ كبس "اسأل المساعد" وبيكمّل معك.</p>
+<div class="tabs" id="tipTabs"></div>
+<div class="tipgrid" id="tipGrid"></div>
+</div></section>
+
+<style>
+.jobs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel label{display:block;font-weight:700;margin:0 0 6px}
+.panel select,.panel textarea,.panel input{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:44px;margin-bottom:14px}
+.panel textarea{min-height:140px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+#jobList{display:grid;gap:12px;margin-top:8px}
+.job{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.job h3{font-size:17px;margin:0 0 4px}.job p{margin:4px 0;color:var(--mut);font-size:15px}
+.job .row{margin-top:10px}.job .btn{min-height:40px;font-size:15px}
+.tag{display:inline-block;font-size:13px;background:var(--lime);color:var(--g);border-radius:6px;padding:1px 8px;margin-inline-end:6px}
+#proposal{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:120px;overflow-wrap:anywhere}
+.warn{border-inline-start:4px solid var(--coral);padding:8px 12px;background:var(--bg);border-radius:8px;font-size:15px;margin-bottom:16px}
+@media(max-width:900px){.jobs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="jobs"><div class="wrap">
+<h2>لاقي زباين بدهم شغلك</h2>
+<p class="lead">منجز بيدور على إعلانات شغل منشورة علناً على الإنترنت، وبيكتبلك عرض مخصص لكل واحد. إنت بتراجعه وبتبعته بإيدك.</p>
+<div class="jobs">
+<div class="panel">
+<label for="skill">شو بتشتغل؟</label>
+<select id="skill"><option>مونتاج فيديوهات وإعلانات سوشال ميديا</option><option>تصميم منتجات وجرافيك</option><option>كتابة وتأليف وتصميم كتب</option><option>بناء مواقع</option><option>برامج رياضة وتغذية</option><option>تسويق وإدارة صفحات</option></select>
+<div class="row"><button class="btn" id="find">دور على شغل</button></div>
+<p class="note" id="findNote">البحث بيستعمل الإنترنت وبياخذ دقيقة تقريباً.</p>
+<div id="jobList"></div>
+</div>
+<div class="panel">
+<div class="warn">لا تبعت رسايل أوتوماتيكية لناس ما طلبوا. المنصات بتسكّر الحسابات على هالإشي. رد مخصص بإيدك بيجيب زباين أكثر.</div>
+<label for="post">أو الصق إعلان شغل لقيته</label>
+<textarea id="post" placeholder="الصق نص الإعلان هون..."></textarea>
+<label for="me">معلومات عنك (اختياري)</label>
+<input id="me" placeholder="مثلاً: عندي سنتين خبرة مونتاج، رابط أعمالي...">
+<div class="row"><button class="btn" id="write">اكتبلي عرض</button><button class="btn alt" id="copy" type="button">نسخ العرض</button></div>
+<p class="note">العرض بيطلع بنفس لغة الإعلان.</p>
+<div id="proposal" aria-live="polite">العرض بيظهر هون.</div>
+</div>
+</div>
+</div></section>
+
+<style>
+#services{background:var(--card)}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.s{background:var(--bg);border-radius:18px;padding:26px;border-top:6px solid var(--g)}
+.s:nth-child(2){border-color:var(--coral)}.s:nth-child(3){border-color:#7fb24a}
+.s ul{padding-inline-start:20px;color:var(--mut);margin:10px 0 16px}
+.price{font:700 30px "Readex Pro";color:var(--g)}
+:root[data-theme=dark] .price{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--lime)}}
+.contact{margin-top:28px;display:flex;gap:24px;flex-wrap:wrap;font-size:17px}
+</style>
+<section id="services"><div class="wrap">
+<h2>بدك حدا يعملها عنك؟</h2>
+<p class="lead">إذا بتفضّل تاخذ الشغل جاهز ومحترف، أنا بعمله إلك بإيدي.</p>
+<div class="svc" id="svc"></div>
+<p class="note">الأسعار أمثلة مقترحة، عدّلها حسب أسعارك.</p>
+<div class="contact"><span>واتساب: <b>ضع رقمك هنا</b></span><span>إيميل: <b>ضع إيميلك هنا</b></span></div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;align-items:stretch}
+.p{border:1.5px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.p.hot{background:var(--g);color:#fff;border-color:var(--g)}
+.p.hot .price{color:var(--lime)}.p.hot li{color:#d7e8df}
+.p ul{padding-inline-start:20px;color:var(--mut);flex:1}
+.p .price small{font-size:15px;font-weight:400}
+</style>
+<section id="plans"><div class="wrap">
+<h2>اشتراك واحد، كل الفئات</h2>
+<p class="lead">جرب ببلاش. اشترك بالأساسي للذكاء الاصطناعي، أو اختار خطة فيها شغل تصميم وفيديو بنعمله إلك إحنا. بتقدر تلغي بأي وقت.</p>
+<div class="plans" id="planGrid"></div>
+<p class="note">الدفع الحقيقي بيتفعّل لما ينزل الموقع على دومين خاص.</p>
+</div></section>
+
+<style>
+footer{background:var(--g);color:#d7e8df;padding:40px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+dialog{border:0;border-radius:20px;padding:28px;max-width:420px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+</style>
+<footer><div class="wrap"><span class="logo"><i>م</i>منجز</span><span>مساعد ذكي لكل فئة · © 2026</span></div></footer>
+
+<dialog id="pay"><h3>خلصت الأسئلة المجانية</h3><p>اشترك بالخطة الأساسية بـ $35 بالشهر لأسئلة غير محدودة بكل الفئات.</p><div class="row"><a class="btn" href="#plans" id="goPlans" style="display:inline-grid;place-items:center;text-decoration:none">شوف الخطط</a><button class="btn alt" id="closePay">لاحقاً</button></div></dialog>
+
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm,'<b>$1</b>').replace(/^\s*[-*]\s+/gm,'• ');
+
+const ic={
+gym:'<path d="M6 14h4v12H6zM30 14h4v12h-4zM10 18h20v4H10zM2 17h4v6H2zM34 17h4v6h-4z" fill="#00463c"/>',
+video:'<rect x="3" y="9" width="24" height="22" rx="4" fill="#00463c"/><path d="M27 17l10-6v18l-10-6z" fill="#ff6f59"/>',
+web:'<rect x="3" y="6" width="34" height="26" rx="4" fill="#00463c"/><rect x="3" y="6" width="34" height="7" rx="3" fill="#ff6f59"/><rect x="8" y="17" width="14" height="3" fill="#e6f5c8"/><rect x="8" y="23" width="22" height="3" fill="#e6f5c8"/>',
+design:'<circle cx="16" cy="16" r="11" fill="#00463c"/><rect x="18" y="18" width="18" height="18" rx="3" fill="#ff6f59"/>',
+book:'<path d="M4 8c6-2 11-1 16 2v24c-5-3-10-4-16-2z" fill="#00463c"/><path d="M36 8c-6-2-11-1-16 2v24c5-3 10-4 16-2z" fill="#ff6f59"/>',
+market:'<path d="M5 30l9-10 7 6 13-15" stroke="#00463c" stroke-width="4" fill="none"/><circle cx="34" cy="11" r="4" fill="#ff6f59"/>'};
+
+const cats=[
+{id:'gym',n:'رياضة وتغذية',d:'برامج جيم، خطط أكل، وتمارين بالبيت.',sys:'أنت مدرب لياقة وأخصائي تغذية محترف. اعمل برامج تمارين وخطط أكل واضحة بالأيام والتمارين والمجموعات والتكرارات. نبّه إذا في إصابة أو حالة صحية إنه يراجع دكتور.',s:['برنامج جيم 4 أيام بالأسبوع لمبتدئ','خطة أكل لزيادة العضل بميزانية قليلة','تمارين بالبيت بدون أدوات 20 دقيقة']},
+{id:'video',n:'فيديوهات ومونتاج',d:'سكربتات، أفكار ريلز، وخطط تصوير.',sys:'أنت صانع محتوى ومونتير فيديو خبير بإنستغرام وتيك توك ويوتيوب. اكتب سكربتات مع توقيت كل مشهد، وهوك قوي بأول ثانيتين، ونصايح مونتاج.',s:['سكربت إعلان 30 ثانية لمنتج عناية بالبشرة','10 أفكار ريلز لمطعم','كيف أبلش قناة يوتيوب من الصفر']},
+{id:'web',n:'مواقع وبرامج',d:'تخطيط مواقع، صفحات، وأفكار تطبيقات.',sys:'أنت مطور ومصمم مواقع محترف. ساعد بتخطيط المواقع وهيكلة الصفحات وكتابة النصوص والكود عند الطلب، واشرح ببساطة.',s:['خطة موقع لمحل ملابس أونلاين','اكتبلي نصوص صفحة رئيسية لعيادة أسنان','شو أحسن منصة أبني عليها متجر؟']},
+{id:'design',n:'تصميم منتجات',d:'هويات بصرية، تغليف، وأفكار منتجات.',sys:'أنت مصمم جرافيك ومنتجات محترف. اقترح ألوان وخطوط وأفكار تصميم وتغليف واضحة، ووصف كل فكرة بالتفصيل.',s:['أفكار شعار لمحمصة قهوة','ألوان وخطوط لهوية براند رياضي','فكرة تغليف لعلبة شوكولاتة فاخرة']},
+{id:'book',n:'كتب وكتابة',d:'تأليف، فهارس، وتصميم أغلفة.',sys:'أنت كاتب ومحرر كتب محترف. ساعد بالأفكار والفهارس وكتابة الفصول وتحسين الأسلوب ووصف أغلفة الكتب.',s:['فهرس كتاب عن تطوير الذات','اكتبلي أول صفحة من قصة أطفال','كيف أنشر كتابي إلكترونياً وأبيعه']},
+{id:'market',n:'تسويق وبزنس',d:'خطط تسويق، إعلانات، وتسعير.',sys:'أنت مستشار تسويق وبزنس عملي. اعطِ خطط واضحة بخطوات وأرقام تقريبية، ونصوص إعلانات جاهزة.',s:['خطة تسويق شهر كامل لصفحة إنستغرام','نص إعلان فيسبوك لمحل حلويات','كيف أسعّر خدمة المونتاج تبعتي']}];
+
+const tips={
+gym:[['التدرج أهم من الوزن','زيد الوزن أو التكرارات شوي كل أسبوع. هيك العضل بيضل يتطور بدون إصابات.'],['النوم جزء من التمرين','7 لـ 9 ساعات نوم بيفرقوا بالاستشفاء أكثر من أي مكمل.'],['البروتين مع كل وجبة','وزّع البروتين على اليوم بدل ما تاكله كله بوجبة وحدة.']],
+video:[['أول ثانيتين هم كل إشي','ابدأ بسؤال أو حركة أو نتيجة. إذا ما مسكت المشاهد بسرعة بيعمل سكرول.'],['اكتب على الشاشة','أغلب الناس بيتفرجوا بدون صوت، فالنص على الفيديو ضروري.'],['صوّر عمودي','9:16 للريلز والستوريز، وخلي المهم بنص الكادر.']],
+web:[['سرعة الموقع بتبيع','كل ثانية تأخير بتخسرك زوار. صغّر الصور قبل ما ترفعها.'],['زر واحد واضح','كل صفحة لازم يكون فيها هدف واحد: اشتري، احجز، أو تواصل.'],['فكّر بالموبايل أول','أغلب زوارك جايين من التلفون، فصمّم إله قبل الكمبيوتر.']],
+design:[['ثلاث ألوان بتكفي','لون أساسي، لون مساعد، ولون للأزرار والتنبيهات.'],['البساطة بتنحفظ','الشعار الناجح بينرسم من الذاكرة. إذا معقد، الناس بتنساه.'],['جرّب على أرض الواقع','اطبع التصميم وشوفه بحجمه الحقيقي قبل ما تعتمده.']],
+book:[['اكتب كل يوم شوي','500 كلمة يومياً بتعطيك كتاب كامل خلال كم شهر.'],['الفهرس قبل الكتابة','خطة الفصول بتوفر عليك أسابيع من الكتابة الضايعة.'],['الغلاف بيبيع الكتاب','العنوان لازم يكون مقروء حتى بصورة صغيرة على التلفون.']],
+market:[['اعرف زبونك بالضبط','"كل الناس" مش جمهور. حدد العمر والاهتمام والمشكلة اللي بتحلها.'],['المحتوى قبل الإعلان','انشر محتوى مفيد بانتظام، وبعدين ادفع إعلان للي بيتفاعلوا.'],['قيس كل إشي','شوف أي منشور جاب رسايل ومبيعات، وكرّر اللي نجح.']]};
+
+const svcs=[{n:'فيديو إعلاني لسوشال ميديا',p:'من $70',l:['15–60 ثانية، عمودي','سكربت ومونتاج وموسيقى','تعديلين مجاناً']},{n:'تصميم منتج وهوية',p:'من $90',l:['شعار وألوان وخطوط','تصميم تغليف أو منشورات','ملفات جاهزة للطباعة']},{n:'تأليف وتصميم كتاب',p:'من $250',l:['كتابة أو تحرير المحتوى','تنسيق داخلي وغلاف','جاهز للنشر الإلكتروني']}];
+const plans=[{n:'مجاني',p:'$0',l:['5 أسئلة للتجربة','كل الفئات','قسم النصايح كامل'],b:'جرّب هلأ'},{n:'أساسي',p:'$35',l:['أسئلة غير محدودة بكل الفئات','أداة البحث عن شغل','كتابة عروض بلا حدود'],b:'اشترك بالأساسي'},{n:'احترافي',p:'$100',hot:1,l:['كل مزايا الأساسي','فيديو إعلاني واحد بالشهر، مونتاج احترافي','تصميم بوستين أو غلاف بالشهر','أولوية بالرد'],b:'اشترك بالاحترافي'},{n:'بريميوم',p:'$150',l:['كل مزايا الاحترافي','3 فيديوهات إعلانية بالشهر','تصميم منتج أو هوية كاملة','مساعدة بتأليف وتصميم كتاب'],b:'اشترك ببريميوم'}];
+
+let cur=cats[0],hist=[],busy=false,sample=null;
+const store={get(k,d){try{const x=localStorage.getItem(k);return x==null?d:JSON.parse(x)}catch{return d}},set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch{}}};
+let left=store.get('mj_left',5);
+const showLeft=()=>$('credits').textContent=left>0?left+' أسئلة مجانية':'اشترك لتكمل';
+showLeft();
+
+function drawChips(){
+$('chips').innerHTML=cats.map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${c===cur}">${c.n}</button>`).join('');
+$('sugs').innerHTML=cur.s.map(s=>`<button type="button">${s}</button>`).join('');
+}
+drawChips();
+$('catGrid').innerHTML=cats.map(c=>`<button class="cat" data-c="${c.id}"><svg viewBox="0 0 40 40">${ic[c.id]}</svg><h3>${c.n}</h3><p>${c.d}</p></button>`).join('');
+let tipCat='gym';
+function drawTips(){
+$('tipTabs').innerHTML=cats.map(c=>`<button class="chip" data-t="${c.id}" aria-pressed="${c.id===tipCat}">${c.n}</button>`).join('');
+$('tipGrid').innerHTML=tips[tipCat].map(([a,b])=>`<div class="tip"><h3>${a}</h3><p>${b}</p><button data-ask="${esc(a)}">اسأل المساعد ←</button></div>`).join('');
+}
+drawTips();
+$('svc').innerHTML=svcs.map(s=>`<div class="s"><h3>${s.n}</h3><div class="price">${s.p}</div><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn alt" style="display:inline-grid;place-items:center;text-decoration:none" href="#services">اطلب الخدمة</a></div>`).join('');
+$('planGrid').innerHTML=plans.map(p=>`<div class="p${p.hot?' hot':''}"><h3>${p.n}</h3><div class="price">${p.p} <small>/ شهر</small></div><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p.hot?'':' alt'}" style="display:grid;place-items:center;text-decoration:none" href="${p.n==='مجاني'?'#assistant':'#services'}">${p.b}</a></div>`).join('');
+
+function pick(id){cur=cats.find(c=>c.id===id)||cur;hist=[];drawChips();}
+$('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b)pick(b.dataset.c)};
+$('catGrid').onclick=e=>{const b=e.target.closest('[data-c]');if(b){pick(b.dataset.c);$('assistant').scrollIntoView({behavior:'smooth',block:'center'});$('q').focus()}};
+$('sugs').onclick=e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;ask()}};
+$('tipTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tipCat=b.dataset.t;drawTips()}};
+$('tipGrid').onclick=e=>{const b=e.target.closest('[data-ask]');if(b){pick(tipCat);$('q').value='اشرحلي أكثر عن: '+b.dataset.ask;$('assistant').scrollIntoView({behavior:'smooth',block:'center'});ask()}};
+$('closePay').onclick=()=>$('pay').close();$('goPlans').onclick=()=>$('pay').close();
+
+function bubble(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;$('log').appendChild(d);$('log').scrollTop=1e9;return d}
+const callApi=async(input,opts={})=>{const messages=typeof input==='string'?[{role:'user',content:input}]:input;const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,webSearch:!!opts.webSearch})});if(r.status===429)throw{code:'rate_limited'};if(!r.ok)throw{code:'error'};const d=await r.json();opts.onText?.({text:d.text});return{text:d.text}};
+callApi.json=async(input,opts)=>{const {text}=await callApi(input+'\nرجّع JSON فقط بدون أي نص ثاني.',opts);const m=text.match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null};
+callApi.limits=async()=>({webSearch:true});
+const getS=async()=>callApi;
+
+async function ask(){
+const q=$('q').value.trim();if(!q||busy)return;
+if(left<=0){$('pay').showModal();return}
+busy=true;$('send').disabled=true;$('q').value='';
+bubble('u',q);const a=bubble('a','بفكّر...');
+$('sugs').style.display='none';
+const s=await getS();
+if(!s){a.textContent='المساعد بيشتغل لما تفتح الموقع من حسابك على Claude. بعد ما ينرفع الموقع على دومين خاص، بينربط بخدمة ذكاء اصطناعي مدفوعة.';busy=false;$('send').disabled=false;return}
+hist.push({role:'user',content:q});
+const sys=`${cur.sys}\nجاوب بالعربي وبلهجة بسيطة قريبة من لهجة المستخدم. خليك عملي ومنظم: عناوين قصيرة بخط عريض بين ** و **، ونقاط تبدأ بـ -. لا تطوّل بدون فايدة.`;
+const msgs=hist.map((m,i)=>i===0?{role:'user',content:sys+'\n\nطلب المستخدم: '+m.content}:m);
+try{
+const r=await s(msgs,{cache:false,modelTier:'default',onText:({text})=>{a.innerHTML=fmt(text);$('log').scrollTop=1e9}});
+a.innerHTML=fmt(r.text);hist.push({role:'assistant',content:r.text});
+left--;store.set('mj_left',left);showLeft();
+}catch(e){hist.pop();a.textContent=e?.code==='rate_limited'?'في ضغط هلأ، جرّب بعد دقيقة.':e?.code==='not_granted'?'لازم توافق على استعمال الذكاء الاصطناعي لتكمل.':'صار خطأ، جرّب كمان مرة.'}
+busy=false;$('send').disabled=false;
+}
+$('ask').onsubmit=e=>{e.preventDefault();ask()};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}};
+
+let jobs=[];
+$('find').onclick=async()=>{
+const s=await getS();const note=$('findNote');
+if(!s){note.textContent='البحث بيشتغل لما تفتح الموقع من حسابك على Claude.';return}
+const sk=$('skill').value;$('find').disabled=true;note.textContent='عم دوّر على إعلانات شغل...';$('jobList').innerHTML='';
+let web=false;try{web=!!(await s.limits()).webSearch}catch{}
+try{
+const res=await s.json(`ابحث على الإنترنت عن إعلانات شغل أو مشاريع فريلانس حديثة ومنشورة علناً، لناس طالبين خدمة: ${sk}. فضّل منصات مثل Freelancer وUpwork ومستقل وخمسات وPeoplePerHour. رجّع JSON فقط بالشكل: {"jobs":[{"title":"","platform":"","budget":"","summary":"جملة أو جملتين بالعربي","url":"رابط https للإعلان"}]} بحد أقصى 6 إعلانات. لا تخترع روابط أو إعلانات.`,{webSearch:web,modelTier:'default'});
+jobs=(res&&res.jobs||[]).slice(0,6);
+if(!jobs.length){note.textContent='ما لقيت إعلانات هلأ، جرّب فئة ثانية أو بعد شوي.'}
+else{note.textContent='تأكد من كل إعلان قبل ما تقدّم عليه.';
+$('jobList').innerHTML=jobs.map((j,i)=>`<div class="job"><h3>${esc(j.title||'')}</h3><p><span class="tag">${esc(j.platform||'')}</span>${esc(j.budget||'')}</p><p>${esc(j.summary||'')}</p><div class="row">${/^https:\/\//.test(j.url||'')?`<a class="btn alt" style="display:inline-grid;place-items:center;text-decoration:none" href="${esc(j.url)}" target="_blank" rel="noopener">افتح الإعلان</a>`:''}<button class="btn" data-j="${i}">اكتبلي عرض</button></div></div>`).join('')}
+}catch(e){note.textContent=e?.code==='rate_limited'?'في ضغط هلأ، جرّب بعد دقيقة.':'ما زبط البحث، جرّب كمان مرة.'}
+$('find').disabled=false;
+};
+$('jobList').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const j=jobs[b.dataset.j];$('post').value=`${j.title}\n${j.summary}\n${j.budget||''}`;writeProp();$('proposal').scrollIntoView({behavior:'smooth',block:'center'})};
+
+async function writeProp(){
+const post=$('post').value.trim();if(!post){$('proposal').textContent='الصق إعلان الشغل أول.';return}
+const s=await getS();if(!s){$('proposal').textContent='كتابة العروض بتشتغل لما تفتح الموقع من حسابك على Claude.';return}
+$('write').disabled=true;$('proposal').textContent='عم اكتب...';
+const me=$('me').value.trim();
+try{const r=await s(`اكتب عرض (proposal) قصير ومقنع لإعلان الشغل التالي، بنفس لغة الإعلان. ابدأ بجملة بتبيّن إنك فهمت طلب العميل بالضبط، بعدين خطة تنفيذ بنقاط قصيرة، وسؤال واحد ذكي للعميل بالآخر. لا تخترع خبرات أو أرقام. إذا ما في معلومات عن صاحب العرض، حط [رابط أعمالك] مكان العينات. اكتب العرض فقط بدون مقدمة.\n\nمعلومات عن صاحب العرض: ${me||'غير متوفرة'}\n\nالإعلان:\n${post}`,{cache:false,modelTier:'default',onText:({text})=>{$('proposal').textContent=text}});$('proposal').textContent=r.text}
+catch(e){$('proposal').textContent=e?.code==='rate_limited'?'في ضغط هلأ، جرّب بعد دقيقة.':'صار خطأ، جرّب كمان مرة.'}
+$('write').disabled=false;
+}
+$('write').onclick=writeProp;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('proposal').textContent);$('copy').textContent='انتسخ ✓'}catch{$('copy').textContent='انسخ يدوياً'}setTimeout(()=>$('copy').textContent='نسخ العرض',2000)};
+}
+</script>
+</body>
+</html>
