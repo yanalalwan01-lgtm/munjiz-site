@@ -1,0 +1,32 @@
+/* Munjiz AI — phone layout fixes */
+@media (max-width: 760px) {
+  html header { position: relative; }
+  html header .wrap { gap: 6px 10px; min-height: 54px; padding: 8px 14px 0; }
+  html .logo { font-size: 20px; }
+  html .logo i { width: 26px; height: 26px; font-size: 15px; }
+  html #credits { font-size: 12px; padding: 4px 10px; margin-inline-start: auto; }
+  html #authBtn { min-height: 34px !important; padding: 0 12px !important; font-size: 14px !important; }
+  html nav { order: 3; flex-basis: 100%; gap: 4px; padding-bottom: 8px; scrollbar-width: none; }
+  html nav::-webkit-scrollbar, html .chips::-webkit-scrollbar, html .tabs::-webkit-scrollbar { display: none; }
+  html nav a { flex: none; padding: 6px 10px; font-size: 14px; background: #ffffff14; border-radius: 99px; }
+  html .chips, html .tabs { scrollbar-width: none; }
+  html .chip { flex: none; }
+
+  html .hero { padding: 22px 0 30px; }
+  html .hero .wrap { gap: 20px; }
+  html .hero h1 { font-size: 29px; line-height: 1.15; }
+  html .hero p { font-size: 16px; margin: 8px 0 0; }
+  html .stats { gap: 18px; margin-top: 14px; }
+  html .stats b { font-size: 21px; }
+  html .chat { height: 72vh; border-radius: 16px; }
+  html #log { padding: 12px; }
+  html .m { max-width: 94%; padding: 10px 13px; }
+  html form.ask { padding: 10px; }
+
+  html section { padding: 44px 0; }
+  html .wrap { padding: 0 14px; }
+  html .panel, html .p, html .s, html .cat, html .tip { padding: 18px; }
+  html .contact { flex-direction: column; gap: 8px; }
+  html dialog { width: calc(100% - 24px); max-width: 420px; padding: 20px; }
+  html .row .btn { flex: 1 1 auto; }
+}
