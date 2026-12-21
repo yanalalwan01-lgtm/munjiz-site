@@ -104,6 +104,7 @@
     build();
     if (!window.supabase) { setLabel('تعذّر تحميل التسجيل'); return; }
     sb = window.supabase.createClient(SB_URL, SB_KEY);
+    window.munjizAuth = { sb, getSession: () => session, openLogin, status, realFetch };
     sb.auth.onAuthStateChange((_e, s) => { session = s; ui(); status(); });
     sb.auth.getSession().then(({ data }) => { session = data.session; ui(); status(); });
   }
